@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Question</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background: linear-gradient(rgba(255, 238, 242, 0.8), rgba(255, 238, 242, 0.8)), 
+                        url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            font-family: 'Georgia', serif;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        h1 {
+            color: #b91d47;
+            font-size: 3.5rem;
+            margin-bottom: 50px;
+            text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.8);
+        }
+
+        .container {
+            padding: 60px;
+            background: rgba(255, 255, 255, 0.4);
+            border-radius: 30px;
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .buttons-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 40px; /* Clean spacing between buttons */
+            height: 100px;
+            position: relative;
+        }
+
+        .btn {
+            padding: 15px 45px;
+            font-size: 1.3rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-block;
+            transition: transform 0.2s;
+        }
+
+        #yes-btn {
+            background-color: #ff4d6d;
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 77, 109, 0.4);
+            z-index: 2;
+        }
+
+        #yes-btn:hover {
+            transform: scale(1.15);
+        }
+
+        #no-btn {
+            background-color: #ffffff;
+            color: #ff4d6d;
+            border: 2px solid #ff4d6d;
+            z-index: 1;
+            /* Using a fast transition for the 'running' effect */
+            transition: all 0.15s ease-out;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Sangeeta, Will you be my Valentine? 🌹</h1>
+        <div class="buttons-wrapper">
+            <a href="https://www.icegif.com/wp-content/uploads/2022/12/icegif-1661.gif	" id="yes-btn" class="btn">Yes!</a>
+            <button id="no-btn" class="btn">No</button>
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('no-btn');
+        let hoverCount = 0;
+
+        noBtn.addEventListener('mouseover', () => {
+            hoverCount++;
+
+            if (hoverCount >= 7) {
+                // After 6 tries, the button disappears
+                noBtn.style.display = 'none';
+            } else {
+                // Calculate random positions across the screen
+                const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+                const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+                
+                // Switch to fixed so it can fly anywhere
+                noBtn.style.position = 'fixed'; 
+                noBtn.style.left = `${x}px`;
+                noBtn.style.top = `${y}px`;
+            }
+        });
+
+        // Fail-safe for fast clickers
+        noBtn.addEventListener('click', () => {
+            alert("Resistance is futile! Choose Yes! ❤️");
+        });
+    </script>
+</body>
+</html>
